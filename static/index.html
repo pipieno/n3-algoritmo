@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeatSmart AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>SeatSmart AI</h1>
+    <p>Sistema inteligente de organizacao de alunos em sala (agentes + Hill Climbing)</p>
+  </header>
+
+  <main>
+    <!-- Coluna de cadastro -->
+    <section class="painel">
+      <h2>1. Cadastrar aluno</h2>
+      <form id="form-aluno">
+        <label>Nome
+          <input type="text" id="nome" placeholder="Nome do aluno" required />
+        </label>
+
+        <label>Altura: <strong><span id="val-altura">5</span>/10</strong>
+          (~<span id="val-altura-m">1,75 m</span>)
+          <input type="range" id="altura" min="1" max="10" value="5" />
+          <small id="legenda-altura"></small>
+        </label>
+
+        <label>Dificuldade de visao: <strong><span id="val-visao">5</span>/10</strong>
+          <input type="range" id="visao" min="1" max="10" value="5" />
+          <small>1 = enxerga bem &nbsp;•&nbsp; 10 = precisa da frente</small>
+        </label>
+
+        <div class="toggles">
+          <label class="check"><input type="checkbox" id="cadeirante" /> Cadeirante</label>
+          <label class="check"><input type="checkbox" id="autista" /> Autista</label>
+        </div>
+
+        <label>Preferencia de assento
+          <select id="preferencia">
+            <option value="indiferente">Indiferente</option>
+            <option value="frente">Frente</option>
+            <option value="meio">Meio</option>
+            <option value="fundo">Fundo</option>
+          </select>
+        </label>
+
+        <div class="relacoes">
+          <label>Senta perto de (amigos)
+            <select id="amigos" multiple size="3"></select>
+          </label>
+          <label>Separar de (conflito)
+            <select id="conflitos" multiple size="3"></select>
+          </label>
+        </div>
+        <small>Segure Ctrl/Cmd para selecionar mais de um. A lista mostra os alunos ja cadastrados.</small>
+
+        <div class="botoes">
+          <button type="submit" id="btn-submit">+ Adicionar</button>
+          <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar edicao</button>
+          <button type="button" id="btn-exemplo" class="secundario">Carregar exemplo</button>
+          <button type="button" id="btn-limpar" class="perigo">Limpar lista</button>
+        </div>
+      </form>
+
+      <h2>2. Alunos cadastrados (<span id="contador">0</span>)</h2>
+      <ul id="lista-alunos" class="lista"></ul>
+
+      <h2>3. Tamanho da sala (opcional)</h2>
+      <label class="check">
+        <input type="checkbox" id="usar-manual" /> Definir tamanho manualmente
+      </label>
+      <div id="campos-sala" class="relacoes" hidden>
+        <label>Fileiras
+          <input type="number" id="in-linhas" min="1" max="20" value="4" />
+        </label>
+        <label>Colunas
+          <input type="number" id="in-colunas" min="1" max="20" value="4" />
+        </label>
+      </div>
+      <small>Se desmarcado, a sala e dimensionada automaticamente. Lugares que sobrarem ficam "vazios".</small>
+
+      <button type="button" id="btn-organizar" disabled>Organizar sala</button>
+    </section>
+
+    <!-- Coluna de resultado -->
+    <section class="painel">
+      <h2>4. Mapa da sala</h2>
+      <p id="status" class="status">Cadastre alunos e clique em "Organizar sala".</p>
+      <div class="quadro">QUADRO / FRENTE DA SALA</div>
+      <div id="grade" class="grade"></div>
+
+      <h2>5. Justificativas (agente explicador)</h2>
+      <div id="explicacoes" class="explicacoes"></div>
+
+      <h2>6. Log dos agentes (calculos)</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
